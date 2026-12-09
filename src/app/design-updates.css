@@ -1850,7 +1850,8 @@ a:focus-visible {
   width: 100%;
   max-width: none;
   padding: clamp(64px, 6vw, 92px) clamp(24px, 5vw, 76px);
-  border-radius: 0 0 30px 30px;
+  border-radius: 30px 30px;
+  margin-top: 50px;
 }
 .content-page .content-section {
   max-width: none;
@@ -1928,7 +1929,8 @@ a:focus-visible {
   min-height: 460px;
   padding: clamp(40px, 5vw, 78px) clamp(28px, 5vw, 76px);
   overflow: hidden;
-  border-radius: 0 0 30px 30px;
+  border-radius: 30px 30px;
+  margin-top: 50px;
   background:
     radial-gradient(
       circle at 78% 44%,
