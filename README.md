@@ -50,8 +50,8 @@ The seed creates:
 ### Initial admin login
 
 - URL: `http://localhost:3000/admin/login`
-- Email: `admin@monoline.in`
-- Password: `ChangeMe@123`
+- Email: `yourEmail`
+- Password: `yourPassword`
 
 Change the seeded password immediately after first login. Set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` before running the seed if you want different initial credentials. The seed does not reset an existing user's password.
 
@@ -130,44 +130,3 @@ npm run db:seed
 
 For production schema evolution, prefer Prisma migrations (`npx prisma migrate dev` in development and a reviewed migration deployment process) rather than repeatedly using `db push`.
 
-## 2026 design refresh
-
-The updated public website now uses Bootstrap `container-fluid` rather than the previous
-1160px cap. The homepage and About Us have subtle reveal/motion effects that honor
-`prefers-reduced-motion`. Course module cards are **not** clickable; only their
-**Read more** link navigates to the syllabus page. Contact uses Bootstrap-styled
-form controls and keeps the existing `/api/contact` storage workflow.
-
-### Branding and banners
-
-- The user's supplied transparent logo is in `public/images/monoline-logo-original.png`.
-- The header-friendly horizontal arrangement of the same artwork is in
-  `public/images/monoline-logo-horizontal.png` (default).
-- Default banner fallback is `public/images/hero-student-hd.webp` at 1312×1568.
-  It was upscaled from the prior 656×784 asset and is not a new source photograph.
-- To achieve genuinely sharper detail, upload a **native-resolution source** from
-  Admin → Banners → Desktop Image (recommended 1400×1600+ (portrait subject)) and optionally Mobile
-  Image (recommended 900×1200+). The site uses the uploaded image URL directly,
-  without replacing it with a low-resolution thumbnail.
-- Existing site settings that explicitly override the logo remain supported.
-  An older seeded `/images/monoline-logo.jpg` path is automatically mapped to
-  the new horizontal logo.
-- The image-upload endpoint accepts JPG, PNG, WebP, AVIF and GIF, up to 4 MB through the server upload route (Vercel request-size limit).
-  On Vercel configure `BLOB_READ_WRITE_TOKEN` before uploading.
-
-After replacing an earlier deployment, reinstall dependencies only if needed, and
-run `npm run build` before deploying to Vercel. Existing Neon data is preserved.
-
-## December 2026 layout refinement
-
-The public website now follows a shared **1500px maximum-width container** on desktop with responsive gutters on tablet and mobile. The homepage hero/banner spans the full available container width, while the hero copy and image remain balanced in two columns on desktop and stack cleanly on mobile. The desktop navigation is centered independently between the brand and the enrolment CTA.
-
-The Contact page now uses an explicit two-column desktop layout (academy address/contact information on the left, enquiry form on the right) and collapses to one column on mobile. The Courses page has a new programme hero, course overview panel, four modern syllabus/module cards and a prominent demo CTA. Module cards remain informational; the dedicated Read More action opens the course detail page.
-
-Static desktop and mobile design previews are included under `preview/`. Open `preview/index.html` to browse them.
-
-## 10. Homepage banner carousel
-
-Add as many banners as needed under Admin → Banners. Active records appear full-width in ascending `Display Order`; one banner is shown on its own, while two or more scroll automatically every 6 seconds with previous/next controls, pagination dots, pause/resume, mobile swipe and reduced-motion support. Starter slides appear only when no banner records exist; disabling all records hides the banner. Recommended desktop image: 1920 × 650 (wide landscape, around 3:1). Optional mobile image: 900 × 1200. If a mobile image is not supplied, the desktop image is used. Images fill the banner area and may be cropped on different screen sizes.
-
-Open `preview/banner-carousel.html` for a standalone browser preview.
