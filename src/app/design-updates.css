@@ -2988,7 +2988,7 @@ a:focus-visible {
   max-width: 500px;
   margin: 0 0 18px;
   color: #fff;
-  font-size: clamp(42px, 5.2vw, 78px);
+  font-size: clamp(42px, 5vw, 60px);
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: 0;
