@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Building2, BookOpenCheck, Users, BriefcaseBusiness, BadgeCheck, ArrowRight, MonitorSmartphone, GraduationCap, Calculator } from "lucide-react";
+export const metadata: Metadata = { title: "About Us" };
+const benefits = [
+  { i:BookOpenCheck, t:"Practical Training", d:"Hands-on training with real accounting software and business scenarios." },
+  { i:Users, t:"Small Batches", d:"Personalised coaching, clear explanations and individual attention." },
+  { i:BadgeCheck, t:"Updated Curriculum", d:"Learning aligned with current GST and tax laws." },
+  { i:BriefcaseBusiness, t:"Career Support", d:"Resume preparation, interviews, mock tests and placement support." },
+  { i:MonitorSmartphone, t:"Flexible Learning", d:"Weekday and weekend batches, both online and offline." }
+];
+export default function AboutPage() { return <main className="content-page container-fluid about-page">
+  <div className="page-hero about-hero"><span className="section-kicker">ABOUT MONOLINE ACADEMY</span><h1>Where Accounting <span>Becomes a Career</span></h1><p>Practical education. Expert guidance. A stronger professional future.</p><span className="hero-decor" aria-hidden="true"><Calculator size={40}/></span></div>
+  <section className="content-section about-intro reveal-on-scroll"><div className="about-showcase"><span className="about-showcase-icon"><GraduationCap size={54}/></span><strong>Since 2015</strong><span>Growing accounting skills in Bengaluru</span></div><div><span className="section-kicker">OUR STORY</span><h2>Career-building education rooted in practical experience.</h2><p>Monoline Academy is a professional training institute in the heart of Ragi Gudda, Bengaluru. Established in 2015, we are dedicated to providing high-quality accounting education for students, job seekers and entrepreneurs.</p><p>Our goal is to help learners build strong accounting skills through hands-on training in Accounting, Tally, Income Tax, GST, statutory compliances and related areas. We combine expert teaching with career guidance to prepare learners for real-world success.</p><Link href="/courses" className="btn-primary-green">Explore Our Course <ArrowRight size={16}/></Link></div></section>
+  <section className="content-section accounting-story reveal-on-scroll"><div className="accounting-story-icon"><Building2 size={34}/></div><div><span className="section-kicker">WHY THIS PROFESSION?</span><h2>Why Study Accounting?</h2><p>Accounting is the language of business. Mastering it opens doors to every industry. Whether you dream of working in finance, managing your own firm or supporting global companies, accounting gives you a foundation to build a smart, stable and rewarding career. From understanding profits to managing taxes, accountants are trusted advisors who turn numbers into decisions.</p></div></section>
+  <section className="content-section reveal-on-scroll"><div className="section-heading"><span className="section-kicker">WHY CHOOSE US</span><h2>Learning Designed Around Your Career</h2><p>Practical support at each step of the learning journey.</p></div><div className="benefit-grid">{benefits.map(({i:Icon,t,d})=><article className="benefit-card" key={t}><div className="benefit-icon"><Icon/></div><h3>{t}</h3><p>{d}</p></article>)}</div></section>
+  <section className="about-bottom-cta reveal-on-scroll"><span className="section-kicker">TAKE THE FIRST STEP</span><h2>Build skills that employers value.</h2><p>Talk to our team about professional accounting training and a free demo session.</p><Link href="/contact?type=demo" className="btn-light-green">Book Your Free Demo <ArrowRight size={17}/></Link></section>
+</main>; }

@@ -1,0 +1,189 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  active       Boolean    @default(true)
+  userRoles    UserRole[]
+  media        Media[]
+  auditLogs    AuditLog[]
+  assigned     Inquiry[]  @relation("InquiryAssignee")
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Role {
+  id              String           @id @default(cuid())
+  name            String           @unique
+  slug            String           @unique
+  description     String?
+  userRoles       UserRole[]
+  rolePermissions RolePermission[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+}
+
+model Permission {
+  id              String           @id @default(cuid())
+  key             String           @unique
+  label           String
+  group           String
+  rolePermissions RolePermission[]
+}
+
+model UserRole {
+  userId String
+  roleId String
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  @@id([userId, roleId])
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  @@id([roleId, permissionId])
+}
+
+model Page {
+  id             String   @id @default(cuid())
+  title          String
+  slug           String   @unique
+  excerpt        String?
+  content        String   @db.Text
+  featuredImage  String?
+  seoTitle       String?
+  seoDescription String?
+  status         String   @default("DRAFT")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Blog {
+  id            String    @id @default(cuid())
+  title         String
+  slug          String    @unique
+  excerpt       String?
+  content       String    @db.Text
+  featuredImage String?
+  category      String?
+  author        String?
+  status        String    @default("DRAFT")
+  publishedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Media {
+  id         String   @id @default(cuid())
+  name       String
+  url        String
+  mimeType   String
+  size       Int      @default(0)
+  altText    String?
+  uploadedBy String?
+  user       User?    @relation(fields: [uploadedBy], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+}
+
+model Banner {
+  id            String   @id @default(cuid())
+  title         String
+  subtitle      String?
+  description   String?
+  imageDesktop  String?
+  imageMobile   String?
+  buttonText    String?
+  buttonUrl     String?
+  textAlignment String   @default("left")
+  displayOrder  Int      @default(0)
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Course {
+  id               String         @id @default(cuid())
+  title            String
+  slug             String         @unique
+  shortDescription String?
+  description      String?        @db.Text
+  thumbnail        String?
+  duration         String?
+  mode             String         @default("Online & Offline")
+  fee              String?
+  status           String         @default("PUBLISHED")
+  featured         Boolean        @default(false)
+  modules          CourseModule[]
+  inquiries        Inquiry[]
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model CourseModule {
+  id           String        @id @default(cuid())
+  courseId     String
+  title        String
+  volume       String?
+  displayOrder Int           @default(0)
+  course       Course        @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  topics       CourseTopic[]
+}
+
+model CourseTopic {
+  id          String       @id @default(cuid())
+  moduleId    String
+  title       String
+  description String?
+  displayOrder Int         @default(0)
+  module      CourseModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+}
+
+model Inquiry {
+  id           String   @id @default(cuid())
+  name         String
+  phone        String
+  email        String?
+  type         String   @default("GENERAL")
+  mode         String?
+  courseId     String?
+  courseName   String?
+  message      String?  @db.Text
+  status       String   @default("NEW")
+  notes        String?  @db.Text
+  assignedToId String?
+  course       Course?  @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  assignedTo   User?    @relation("InquiryAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  details   Json?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+}
