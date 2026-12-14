@@ -73,7 +73,7 @@ npm run dev
 5. Run `npx prisma db push` from a trusted local terminal against the production Neon database, then run `npm run db:seed` once. Do not run seed on every deployment.
 6. Redeploy after environment variables are added.
 
-For production media uploads, `BLOB_READ_WRITE_TOKEN` is required. Local development falls back to `public/uploads`; Vercel production uses Vercel Blob because serverless deployment storage is not persistent.
+For production media uploads, connect a **public** Vercel Blob store to the project (this adds `BLOB_STORE_ID`, authenticated via OIDC) or set `BLOB_READ_WRITE_TOKEN`, then redeploy. Local development falls back to `public/uploads`; Vercel production uses Vercel Blob because serverless deployment storage is not persistent.
 
 ## 6. CKEditor licensing
 
